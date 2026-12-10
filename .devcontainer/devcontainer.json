@@ -1,8 +1,10 @@
 {
   "name": "Jekyll",
   "image": "mcr.microsoft.com/devcontainers/jekyll:2-bullseye",
-  "onCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
+  "onCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder} && sudo chown -R vscode:vscode /usr/local/bundle",
   "postCreateCommand": "bash .devcontainer/post-create.sh",
+  // Jekyll server (4000) and LiveReload (35729)
+  "forwardPorts": [4000, 35729],
   "customizations": {
     "vscode": {
       "settings": {
