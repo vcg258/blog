@@ -1,0 +1,83 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}',
+  /* Korean-first type: Pretendard, falling back to the theme defaults */
+  $font-family-base: ('Pretendard Variable', Pretendard, 'Source Sans Pro', sans-serif),
+  $font-family-heading: ('Pretendard Variable', Pretendard, Lato, sans-serif)
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/*
+ * Pine & brass — taken from the avatar.
+ * The sidebar carries the identity; the reading area keeps the theme's quiet defaults.
+ */
+
+@mixin pine-light {
+  /* sidebar */
+  --sidebar-bg: #1d3029;
+  --sidebar-border-color: #1d3029;
+  --site-title-color: #eef2ef;
+  --site-subtitle-color: #c2a466;
+  --sidebar-muted-color: #b9c7c0;
+  --sidebar-active-color: #e2c27d;
+  --sidebar-hover-bg: rgb(255 255 255 / 6%);
+  --sidebar-btn-bg: rgb(255 255 255 / 6%);
+  --sidebar-btn-color: #b9c7c0;
+  --avatar-border-color: #c2a466;
+  --btn-paginator-hover-color: #eef3f0; /* was tied to --sidebar-bg */
+
+  /* reading area accents */
+  --link-color: #24614d;
+  --toc-highlight: #24614d;
+  --btn-share-hover-color: #24614d;
+}
+
+@mixin pine-dark {
+  /* sidebar */
+  --sidebar-bg: #15211c;
+  --sidebar-border-color: #15211c;
+  --site-title-color: #e6ebe8;
+  --site-subtitle-color: #b59a5e;
+  --sidebar-muted-color: #9aaba3;
+  --sidebar-active-color: #e2c27d;
+  --sidebar-hover-bg: rgb(255 255 255 / 5%);
+  --sidebar-btn-bg: rgb(255 255 255 / 5%);
+  --sidebar-btn-color: #9aaba3;
+  --avatar-border-color: #b59a5e;
+
+  /* reading area accents */
+  --link-color: #d4b56f;
+  --toc-highlight: #d4b56f;
+  --btn-share-hover-color: #d4b56f;
+}
+
+/* Same selectors as the theme, declared later, so they win in every mode */
+:root[data-bs-theme='light'] {
+  @include pine-light;
+}
+
+:root[data-bs-theme='dark'] {
+  @include pine-dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-bs-theme]) {
+    @include pine-light;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) {
+    @include pine-dark;
+  }
+}
