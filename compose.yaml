@@ -1,0 +1,16 @@
+# Local preview: docker compose up  →  http://127.0.0.1:4000/blog/
+services:
+  jekyll:
+    image: mcr.microsoft.com/devcontainers/jekyll:2-bullseye
+    working_dir: /srv/blog
+    volumes:
+      - .:/srv/blog
+      - bundle:/usr/local/bundle   # keep installed gems between runs
+    ports:
+      - "127.0.0.1:4000:4000"      # Jekyll
+      - "127.0.0.1:35729:35729"    # LiveReload
+    # --force_polling: file change events are not delivered through the Windows mount
+    command: bash -c "bundle install && bundle exec jekyll s -l -H 0.0.0.0 --force_polling"
+
+volumes:
+  bundle:
